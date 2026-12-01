@@ -1,4 +1,4 @@
-name: Hello GitHub Actions
+name: Test Project
 
 on:
   push:
@@ -7,8 +7,15 @@ on:
     branches: [main]
 
 jobs:
-  hello:
+  test:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Test workflow
-        run: echo "GitHub Actions is working!"
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check hello file
+        run: test -f hello.txt
+
+      - name: Verify content
+        run: grep -q "Hello GitHub" hello.txt
